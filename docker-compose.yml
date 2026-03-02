@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  pms-backend:
+    build: .
+    container_name: hotel_elevator_api
+    restart: always  # ¡Clave! Si el servidor físico se reinicia, el contenedor arranca solo.
+    ports:
+      - "8000:8000"  # Mapea el puerto 8000 de la PC al puerto 8000 del contenedor
+    volumes:
+      # Conecta una carpeta local llamada "data" con la carpeta "/app/data" del contenedor
+      - ./data:/app/data
+    environment:
+      # Le indicamos al código de Python dónde guardar exactamente el archivo SQLite
+      - DB_FILE=/app/data/hotel_elevator_prod.db
